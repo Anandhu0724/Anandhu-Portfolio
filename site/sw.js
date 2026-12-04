@@ -1,4 +1,4 @@
-const VERSION = "anandhu-portfolio-v1";
+const VERSION = "anandhu-portfolio-v2";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./assets/anandhu.jpg",
+  "./assets/anandhu-cutout.webp",
   "./assets/reel-poster.webp",
 ];
 
