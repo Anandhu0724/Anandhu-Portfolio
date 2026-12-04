@@ -11,7 +11,8 @@ const read = (file) => readFile(path.join(siteRoot, file), "utf8");
 const exists = (file) => access(path.join(siteRoot, file)).then(() => true, () => false);
 
 // Assets the owner has not supplied yet. The page falls back to placeholders for these.
-const optionalAsset = /^assets\/(projects|canva)\/|^assets\/hero\.mp4$/;
+// /_vercel/ paths are injected by Vercel at deploy time (Web Analytics), so they are not local files.
+const optionalAsset = /^assets\/(projects|canva)\/|^assets\/hero\.mp4$|^\/_vercel\//;
 
 test("network-aware loader is wired and uses the Spider-Man reference poster", async () => {
   const html = await read("index.html");
