@@ -184,24 +184,10 @@
   .hero-kicker{margin-top:2rem;font-size:1.125rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--accent)}
   .hero-desc{margin-top:1rem;max-width:36rem;color:var(--muted)}
   .hero-actions{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
-  .hero-meta{margin-top:2.25rem}
 
   .hero-visual{position:relative;min-height:28rem;display:grid;align-items:end;justify-items:center}
-  .hero-panel{
-    position:absolute;inset:6% 0 0 16%;overflow:hidden;
-    background:linear-gradient(118deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 50%, #000) 48%, var(--accent) 100%);
-    background-size:220% 220%;animation:flow 14s ease-in-out infinite;
-  }
-  .hero-panel::after{
-    content:"";position:absolute;inset:-25%;pointer-events:none;
-    background:radial-gradient(closest-side at 35% 35%, color-mix(in srgb, #fff 28%, transparent), transparent 70%);
-    animation:aurora 18s ease-in-out infinite alternate;
-  }
-  @keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  @keyframes aurora{
-    0%{transform:translate3d(-6%,-4%,0)}
-    100%{transform:translate3d(6%,5%,0)}
-  }
+  .hero-panel{position:absolute;inset:6% 0 0 16%;overflow:hidden;background:var(--accent)}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hero-photo{position:relative;z-index:1;width:min(100%,33rem);margin-bottom:-1px}
   .hero-photo img{
     width:100%;height:auto;filter:grayscale(1) contrast(1.05);
@@ -217,7 +203,7 @@
   .hero-badge-core svg{width:55%;height:55%}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion: reduce){
-    .hero-panel,.hero-panel::after,.hero-badge-ring{animation:none}
+    .hero-badge-ring{animation:none}
   }
 
   /* Ribbon */
@@ -249,33 +235,42 @@
   .skill-name{font-weight:600}
   .skill-text{margin-top:.2rem;font-size:.9375rem;color:var(--muted)}
 
-  /* Output experience: event folders plus a balanced list of other projects */
-  .folder-grid{display:grid;gap:1.25rem;margin-top:3rem}
-  @media (min-width:900px){ .folder-grid{grid-template-columns:1fr 1fr} }
-  .folder{display:flex;flex-direction:column;background:var(--surface);border-top:4px solid var(--ink)}
-  .folder-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1.5rem 1.75rem;cursor:pointer;list-style:none}
-  .folder-head::-webkit-details-marker{display:none}
-  .folder-head:focus-visible{outline-offset:-4px}
-  .folder[open] > .folder-head{border-bottom:1px solid var(--line)}
-  .folder-number{font-family:var(--font-display);font-size:1.25rem;line-height:1;color:var(--accent)}
-  .folder-name{font-family:var(--font-display);font-weight:400;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1;text-transform:uppercase}
+  /* Output experience: brutal folder tabs that auto-scroll sideways; one folder open at a time */
+  .folder-strip{
+    display:flex;margin-top:3rem;overflow-x:auto;scrollbar-width:none;
+    border:2px solid var(--ink);background:var(--surface);
+  }
+  .folder-strip::-webkit-scrollbar{display:none}
+  .folder-tab{
+    flex:none;display:flex;align-items:baseline;gap:.75rem;padding:1.1rem 1.5rem;
+    border-right:2px solid var(--ink);white-space:nowrap;
+    font-family:var(--font-display);font-size:1.375rem;line-height:1;text-transform:uppercase;
+    transition:background-color 300ms ease, color 300ms ease;
+  }
+  .folder-tab:last-child{border-right:0}
+  .folder-tab:hover{background:var(--ink);color:var(--paper)}
+  .folder-tab[aria-expanded="true"]{background:var(--accent);color:var(--paper)}
+  .folder-number{font-size:.875rem;color:var(--accent)}
+  .folder-tab:hover .folder-number,.folder-tab[aria-expanded="true"] .folder-number{color:inherit}
+  .folder-panel{border:2px solid var(--ink);border-top:0;background:var(--surface)}
+  .folder-panel-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;
+    padding:1.25rem 1.5rem;border-bottom:2px solid var(--ink);
+  }
+  .folder-panel-title{font-family:var(--font-display);font-weight:400;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1;text-transform:uppercase}
   .folder-count{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .item{padding:1.25rem 1.75rem;border-top:1px solid var(--line)}
-  .folder-items > .item:first-child{border-top:0}
-  .folder-items > .item:last-child{padding-bottom:1.75rem}
+  .folder-items{display:grid;gap:1px;background:var(--line)}
+  @media (min-width:900px){
+    .folder-items{grid-template-columns:1fr 1fr}
+    .folder-items > .item:last-child:nth-child(odd){grid-column:1 / -1}
+  }
+  .item{padding:1.5rem;background:var(--surface)}
   .item-tag{color:var(--accent)}
   .item-name{margin-top:.35rem;font-family:var(--font-display);font-weight:400;font-size:1.5rem;line-height:1.05;text-transform:uppercase}
   .item-blurb{margin-top:.45rem;font-size:.9375rem;color:var(--muted)}
   .item-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.6rem;font-size:.875rem;font-weight:600}
   .item-links a:hover{color:var(--accent)}
   .soon{color:var(--muted);font-weight:500}
-
-  .other{margin-top:4rem}
-  .other-list{margin-top:1.5rem;border-top:2px solid var(--ink)}
-  .other-row{display:grid;gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
-  @media (min-width:900px){ .other-row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,auto);align-items:start} }
-  .other-row .item-name{margin-top:.35rem}
-  .other-row .item-links{margin-top:0}
 
   .github{margin-top:3rem;padding:1.5rem;background:var(--surface);border:1px solid var(--line)}
   .github-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1.25rem}
@@ -310,10 +305,18 @@
   .role-org{font-size:.9375rem;color:var(--muted)}
   .role-date{margin-top:.3rem}
 
-  /* Milestones */
-  .timeline{margin-top:3rem;display:grid;border-left:2px solid var(--ink);padding-left:1.75rem;max-width:48rem}
-  .milestone{position:relative;padding-bottom:2.25rem}
-  .milestone::before{content:"";position:absolute;left:calc(-1.75rem - 7px);top:.4rem;width:12px;height:12px;background:var(--accent)}
+  /* Milestones: a horizontal strip that auto-scrolls */
+  .timeline{
+    margin-top:3rem;display:flex;overflow-x:auto;scrollbar-width:none;
+    border:2px solid var(--ink);background:var(--surface);
+  }
+  .timeline::-webkit-scrollbar{display:none}
+  .milestone{
+    flex:none;width:min(20rem,80vw);padding:1.75rem;display:flex;flex-direction:column;
+    border-right:2px solid var(--ink);
+  }
+  .milestone:last-child{border-right:0}
+  .milestone::before{content:"";display:block;height:6px;margin:-1.75rem -1.75rem 1.5rem;background:var(--accent)}
   .milestone-date{color:var(--accent)}
   .milestone-title{margin-top:.5rem;font-size:1.25rem;font-weight:700;line-height:1.35}
   .milestone-body{margin-top:.4rem;color:var(--muted)}
@@ -329,17 +332,12 @@
   .tool-card{padding:1.75rem;background:var(--surface)}
   .tool-card .chip-list{margin-top:1rem}
   .tool-note{margin-top:.75rem;font-size:.9375rem;color:var(--muted)}
-  .video-panel{margin-top:3rem;padding:2rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;background:var(--ribbon);color:var(--on-ribbon)}
-  .video-panel .label{color:color-mix(in srgb, var(--on-ribbon) 70%, transparent)}
-  .video-panel .eyebrow::before{background:var(--accent)}
-  .video-title{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4vw,3.25rem);line-height:.95;text-transform:uppercase}
-  .video-text{max-width:52ch;color:color-mix(in srgb, var(--on-ribbon) 78%, transparent)}
-  .video-panel .btn{margin-top:.5rem;border-color:var(--on-ribbon);color:var(--on-ribbon)}
-  .video-panel .btn:hover{background:var(--on-ribbon);color:var(--ribbon)}
 
-  /* Contact & footer */
-  .contact{max-width:90rem;margin:0 auto}
-  .contact-block{display:grid;gap:3rem;padding:var(--section) var(--gutter);background:var(--accent);color:var(--paper)}
+  /* Contact & footer: one red block, monochrome text */
+  .contact{background:var(--accent);color:var(--paper)}
+  .contact-block{
+    display:grid;gap:3rem;max-width:90rem;margin:0 auto;padding:var(--section) var(--gutter);
+  }
   @media (min-width:960px){ .contact-block{grid-template-columns:1.3fr .7fr;align-items:end} }
   .contact-block .label{color:color-mix(in srgb, var(--paper) 80%, transparent)}
   .contact-block .eyebrow::before{background:var(--paper)}
@@ -352,10 +350,16 @@
   .social a:hover{text-decoration:underline}
   .install-button{margin-top:.5rem;border-color:var(--paper);color:var(--paper)}
   .install-button:hover{background:var(--paper);color:var(--accent)}
-  .footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem var(--gutter);background:var(--ribbon);color:var(--on-ribbon)}
-  .footer-meta .label{color:color-mix(in srgb, var(--on-ribbon) 70%, transparent)}
-  .back-top:hover{color:var(--accent)}
+  .footer-meta{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+    max-width:90rem;margin:0 auto;padding:1.5rem var(--gutter);
+    border-top:1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+  }
+  .footer-meta .label{color:color-mix(in srgb, var(--paper) 80%, transparent)}
+  .footer-brand .logo-mark{border-color:var(--paper)}
+  .back-top:hover{color:var(--paper);text-decoration:underline}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div class="net-loader" id="net-loader" role="status" aria-live="polite" hidden>
@@ -406,11 +410,12 @@
             <a class="btn btn-primary" href="#output">View my work <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn" href="https://www.behance.net/ananthukrishnan18" target="_blank" rel="noreferrer noopener">Explore designs <span class="arrow" aria-hidden="true">&nearr;</span></a>
           </div>
-          <p class="label hero-meta reveal" data-reveal style="--i:5">Idukki, Kerala &middot; Open to internships</p>
         </div>
 
         <div class="hero-visual reveal" data-reveal style="--i:2">
-          <div class="hero-panel" aria-hidden="true"></div>
+          <div class="hero-panel" aria-hidden="true">
+            <video class="hero-video" src="assets/hero-video.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
           <figure class="hero-photo">
             <img src="assets/anandhu-bw.webp" alt="Black and white portrait of Anandhu Krishnan seated at a desk" width="1080" height="1350" fetchpriority="high">
           </figure>
@@ -504,180 +509,172 @@
       <h2 class="h-section reveal" id="output-title" data-reveal>Built for real programs.</h2>
       <p class="section-lede reveal" data-reveal>Work grouped by the program or event it came from.</p>
 
-      <div class="folder-grid">
-        <details class="folder reveal" data-reveal open>
-          <summary class="folder-head">
-            <span class="folder-number">01</span>
-            <span class="folder-name">YIP</span>
-            <span class="folder-count">3 projects</span>
-          </summary>
-          <ul class="folder-items">
-            <li class="item">
-              <p class="label item-tag">Plan submitted</p>
-              <h3 class="item-name">Elam Sahayi</h3>
-              <p class="item-blurb">AI-driven smart cardamom harvester designed for Kerala&apos;s cardamom farmers in the Idukki region. Originally prototyped as ThiriBot, it was developed for the Young Innovators Programme (YIP) 8.0 and selected under the KSUM IEDC INNOVISA Startup Handholding Program. It combines edge computer vision with precision mechatronics to solve skilled labor shortages and harvest quality loss.</p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">Plan submitted</p>
-              <h3 class="item-name">Lokantar</h3>
-              <p class="item-blurb">Lokantar is a cultural exchange concept designed around preserving and sharing rural Indian heritage. Rather than treating rural traditions as static museum pieces, the idea centers on connecting local communities, storytellers, crafts, and everyday regional customs with curious learners and audiences across different regions.</p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">Plan submitted</p>
-              <h3 class="item-name">AmrithDhara</h3>
-              <p class="item-blurb">A hydrogeology-driven groundwater restoration concept for YIP, using sub-surface fracture mapping and targeted secondary-porosity percolation grids to recharge crystalline hard-rock aquifers in drought-prone rural regions.</p>
-            </li>
-          </ul>
-        </details>
-
-        <details class="folder reveal" data-reveal style="--i:1" open>
-          <summary class="folder-head">
-            <span class="folder-number">02</span>
-            <span class="folder-name">NASA Space Apps</span>
-            <span class="folder-count">3 projects</span>
-          </summary>
-          <ul class="folder-items">
-            <li class="item">
-              <p class="label item-tag">2025</p>
-              <h3 class="item-name">CHRONO-SHIFT</h3>
-              <p class="item-blurb">Team Vajram app for time dilation and habitable-planet discovery, with interactive simulations and learning modules.</p>
-              <p class="item-links"><a href="https://github.com/Anandhu0724/Team-VajraM" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">2026</p>
-              <h3 class="item-name">Team Grigori</h3>
-              <p class="item-blurb">Challenge entry from Team Grigori at the NASA International Space Apps Challenge 2026.</p>
-              <p class="item-links"><a href="https://grigori-sars.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/grigori-sars" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">2026</p>
-              <h3 class="item-name">Team Kinder Garden</h3>
-              <p class="item-blurb">Challenge entry from Team Kinder Garden at the NASA International Space Apps Challenge 2026.</p>
-              <p class="item-links"><a href="https://nasa-kindergarden.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/nasa-kindergarden" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-          </ul>
-        </details>
-
-        <details class="folder reveal" data-reveal style="--i:2" open>
-          <summary class="folder-head">
-            <span class="folder-number">03</span>
-            <span class="folder-name">Useless Project</span>
-            <span class="folder-count">3 projects</span>
-          </summary>
-          <ul class="folder-items">
-            <li class="item">
-              <p class="label item-tag">Details coming soon</p>
-              <h3 class="item-name">Yawnsense</h3>
-            </li>
-            <li class="item">
-              <p class="label item-tag">Details coming soon</p>
-              <h3 class="item-name">Interactive Genie</h3>
-            </li>
-            <li class="item">
-              <p class="label item-tag">Details coming soon</p>
-              <h3 class="item-name">Windows 12 Scammer Cat Sites</h3>
-            </li>
-          </ul>
-        </details>
-
-        <details class="folder reveal" data-reveal style="--i:3" open>
-          <summary class="folder-head">
-            <span class="folder-number">04</span>
-            <span class="folder-name">NSS</span>
-            <span class="folder-count">5 projects</span>
-          </summary>
-          <ul class="folder-items">
-            <li class="item">
-              <p class="label item-tag">Community campaign</p>
-              <h3 class="item-name">Save a Life, Be a Hero</h3>
-              <p class="item-blurb">A scroll-storytelling blood donation awareness campaign built with NSS Unit 180, MBCCET.</p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">TypeScript &middot; Registration portal</p>
-              <h3 class="item-name">RUN FREE Marathon</h3>
-              <p class="item-blurb">Registration portal for a 5 km anti-substance-abuse run from Kuttikkanam Town to MBCCET, on January 12, 2027.</p>
-              <p class="item-links"><a href="https://runfree2027.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/RUNFREE-Marathon" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">HTML &middot; Web app</p>
-              <h3 class="item-name">SpotSafe</h3>
-              <p class="item-blurb">Crowdsourced road-safety and accident black-spot mapping for Kerala, letting people report risky spots to volunteers and authorities.</p>
-              <p class="item-links"><a href="https://v0-mbccetpace.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/SpotSafe" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">TypeScript &middot; Web app</p>
-              <h3 class="item-name">Snehakoodu</h3>
-              <p class="item-blurb">A 3D glassmorphic donation-drive portal for collecting clothes, books, stationery and toys.</p>
-              <p class="item-links"><a href="https://snehakoodu-3d.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/snehakoodu" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-            <li class="item">
-              <p class="label item-tag">CSS &middot; Web app</p>
-              <h3 class="item-name">Oru Thai</h3>
-              <p class="item-blurb">A Malayalam-language tree-tagging volunteer guide for planting and tracking saplings. &ldquo;Oru thai&rdquo; means one sapling.</p>
-              <p class="item-links"><a href="https://nrpf-mbccet.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/nrpf-mbccet" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
-            </li>
-          </ul>
-        </details>
+      <div class="folder-strip reveal" id="folder-strip" role="group" aria-label="Output folders" tabindex="0" data-reveal>
+        <button type="button" class="folder-tab" data-folder="yip" aria-expanded="false" aria-controls="panel-yip">
+          <span class="folder-number">01</span>YIP
+        </button>
+        <button type="button" class="folder-tab" data-folder="nasa" aria-expanded="false" aria-controls="panel-nasa">
+          <span class="folder-number">02</span>NASA Space Apps
+        </button>
+        <button type="button" class="folder-tab" data-folder="useless" aria-expanded="false" aria-controls="panel-useless">
+          <span class="folder-number">03</span>Useless Project
+        </button>
+        <button type="button" class="folder-tab" data-folder="nss" aria-expanded="false" aria-controls="panel-nss">
+          <span class="folder-number">04</span>NSS
+        </button>
+        <button type="button" class="folder-tab" data-folder="other" aria-expanded="false" aria-controls="panel-other">
+          <span class="folder-number">05</span>Other projects
+        </button>
       </div>
 
-      <div class="other reveal" data-reveal>
-        <p class="label eyebrow">Other projects</p>
-        <ul class="other-list">
-          <li class="other-row">
-            <h3 class="item-name">Pillar Architect</h3>
+      <div class="folder-panel" id="panel-yip" data-folder-panel="yip" hidden>
+        <div class="folder-panel-head">
+          <h3 class="folder-panel-title">YIP</h3>
+          <p class="folder-count">3 projects</p>
+        </div>
+        <ul class="folder-items">
+          <li class="item">
+            <p class="label item-tag">Plan submitted</p>
+            <h4 class="item-name">Elam Sahayi</h4>
+            <p class="item-blurb">AI-driven smart cardamom harvester designed for Kerala&apos;s cardamom farmers in the Idukki region. Originally prototyped as ThiriBot, it was developed for the Young Innovators Programme (YIP) 8.0 and selected under the KSUM IEDC INNOVISA Startup Handholding Program. It combines edge computer vision with precision mechatronics to solve skilled labor shortages and harvest quality loss.</p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">Plan submitted</p>
+            <h4 class="item-name">Lokantar</h4>
+            <p class="item-blurb">Lokantar is a cultural exchange concept designed around preserving and sharing rural Indian heritage. Rather than treating rural traditions as static museum pieces, the idea centers on connecting local communities, storytellers, crafts, and everyday regional customs with curious learners and audiences across different regions.</p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">Plan submitted</p>
+            <h4 class="item-name">AmrithDhara</h4>
+            <p class="item-blurb">A hydrogeology-driven groundwater restoration concept for YIP, using sub-surface fracture mapping and targeted secondary-porosity percolation grids to recharge crystalline hard-rock aquifers in drought-prone rural regions.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="folder-panel" id="panel-nasa" data-folder-panel="nasa" hidden>
+        <div class="folder-panel-head">
+          <h3 class="folder-panel-title">NASA Space Apps</h3>
+          <p class="folder-count">3 projects</p>
+        </div>
+        <ul class="folder-items">
+          <li class="item">
+            <p class="label item-tag">2025</p>
+            <h4 class="item-name">CHRONO-SHIFT</h4>
+            <p class="item-blurb">Team Vajram app for time dilation and habitable-planet discovery, with interactive simulations and learning modules.</p>
+            <p class="item-links"><a href="https://github.com/Anandhu0724/Team-VajraM" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">2026</p>
+            <h4 class="item-name">Team Grigori</h4>
+            <p class="item-blurb">Challenge entry from Team Grigori at the NASA International Space Apps Challenge 2026.</p>
+            <p class="item-links"><a href="https://grigori-sars.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/grigori-sars" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">2026</p>
+            <h4 class="item-name">Team Kinder Garden</h4>
+            <p class="item-blurb">Challenge entry from Team Kinder Garden at the NASA International Space Apps Challenge 2026.</p>
+            <p class="item-links"><a href="https://nasa-kindergarden.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/nasa-kindergarden" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="folder-panel" id="panel-useless" data-folder-panel="useless" hidden>
+        <div class="folder-panel-head">
+          <h3 class="folder-panel-title">Useless Project</h3>
+          <p class="folder-count">3 projects</p>
+        </div>
+        <ul class="folder-items">
+          <li class="item">
+            <p class="label item-tag">Details coming soon</p>
+            <h4 class="item-name">Yawnsense</h4>
+          </li>
+          <li class="item">
+            <p class="label item-tag">Details coming soon</p>
+            <h4 class="item-name">Interactive Genie</h4>
+          </li>
+          <li class="item">
+            <p class="label item-tag">Details coming soon</p>
+            <h4 class="item-name">Windows 12 Scammer Cat Sites</h4>
+          </li>
+        </ul>
+      </div>
+
+      <div class="folder-panel" id="panel-nss" data-folder-panel="nss" hidden>
+        <div class="folder-panel-head">
+          <h3 class="folder-panel-title">NSS</h3>
+          <p class="folder-count">5 projects</p>
+        </div>
+        <ul class="folder-items">
+          <li class="item">
+            <p class="label item-tag">Community campaign</p>
+            <h4 class="item-name">Save a Life, Be a Hero</h4>
+            <p class="item-blurb">A scroll-storytelling blood donation awareness campaign built with NSS Unit 180, MBCCET.</p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">TypeScript &middot; Registration portal</p>
+            <h4 class="item-name">RUN FREE Marathon</h4>
+            <p class="item-blurb">Registration portal for a 5 km anti-substance-abuse run from Kuttikkanam Town to MBCCET, on January 12, 2027.</p>
+            <p class="item-links"><a href="https://runfree2027.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/RUNFREE-Marathon" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">HTML &middot; Web app</p>
+            <h4 class="item-name">SpotSafe</h4>
+            <p class="item-blurb">Crowdsourced road-safety and accident black-spot mapping for Kerala, letting people report risky spots to volunteers and authorities.</p>
+            <p class="item-links"><a href="https://v0-mbccetpace.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/SpotSafe" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">TypeScript &middot; Web app</p>
+            <h4 class="item-name">Snehakoodu</h4>
+            <p class="item-blurb">A 3D glassmorphic donation-drive portal for collecting clothes, books, stationery and toys.</p>
+            <p class="item-links"><a href="https://snehakoodu-3d.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/snehakoodu" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+          <li class="item">
+            <p class="label item-tag">CSS &middot; Web app</p>
+            <h4 class="item-name">Oru Thai</h4>
+            <p class="item-blurb">A Malayalam-language tree-tagging volunteer guide for planting and tracking saplings. &ldquo;Oru thai&rdquo; means one sapling.</p>
+            <p class="item-links"><a href="https://nrpf-mbccet.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/nrpf-mbccet" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="folder-panel" id="panel-other" data-folder-panel="other" hidden>
+        <div class="folder-panel-head">
+          <h3 class="folder-panel-title">Other projects</h3>
+          <p class="folder-count">5 projects</p>
+        </div>
+        <ul class="folder-items">
+          <li class="item">
+            <p class="label item-tag">AI SEO</p>
+            <h4 class="item-name">Pillar Architect</h4>
             <p class="item-blurb">An AI SEO content-cluster generator for pillar pages, blog clusters, local SEO strategy and audits, built on Google Gemini.</p>
             <p class="item-links"><a href="https://pillararchitect.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/FUTURE_PE_3" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
           </li>
-          <li class="other-row">
-            <h3 class="item-name">UGC Ad Generator</h3>
+          <li class="item">
+            <p class="label item-tag">Generative AI</p>
+            <h4 class="item-name">UGC Ad Generator</h4>
             <p class="item-blurb">Generates high-converting ad scripts, synthetic character voices and downloadable marketing content packs with generative AI.</p>
             <p class="item-links"><a href="https://future-pe-2.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/FUTURE_PE_2" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
           </li>
-          <li class="other-row">
-            <h3 class="item-name">Chaya Kaapi Kaddi</h3>
+          <li class="item">
+            <p class="label item-tag">Local business</p>
+            <h4 class="item-name">Chaya Kaapi Kaddi</h4>
             <p class="item-blurb">Website for a local shop, built to present its menu and offerings online.</p>
             <p class="item-links"><a href="https://chaya-kaapi-kaddi.vercel.app" target="_blank" rel="noreferrer noopener">Live site <span class="arrow" aria-hidden="true">&nearr;</span></a><a href="https://github.com/Anandhu0724/Chaya.Kaapi.Kaddi" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
           </li>
-          <li class="other-row">
-            <h3 class="item-name">STM32F4 Smart Water Tank Controller</h3>
+          <li class="item">
+            <p class="label item-tag">Embedded</p>
+            <h4 class="item-name">STM32F4 Smart Water Tank Controller</h4>
             <p class="item-blurb">A bare-metal water-level and hysteresis pump controller built for the Microcontrollers course.</p>
             <p class="item-links"><span class="soon label">Case study coming soon</span></p>
           </li>
-          <li class="other-row">
-            <h3 class="item-name">Fake News Analyzer</h3>
+          <li class="item">
+            <p class="label item-tag">Data Mining</p>
+            <h4 class="item-name">Fake News Analyzer</h4>
             <p class="item-blurb">A web app that classifies news as real or fake, built for the Data Mining course.</p>
             <p class="item-links"><span class="soon label">Case study coming soon</span></p>
           </li>
         </ul>
       </div>
-
-      <figure class="github reveal" data-reveal>
-        <div class="github-head">
-          <p class="label">GitHub contributions</p>
-          <a class="label" href="https://github.com/Anandhu0724" target="_blank" rel="noreferrer noopener">@Anandhu0724 <span class="arrow" aria-hidden="true">&nearr;</span></a>
-        </div>
-        <img class="github-graph" src="https://ghchart.rshah.org/e3120b/Anandhu0724" alt="GitHub contribution graph for Anandhu0724" loading="lazy">
-      </figure>
-    </section>
-
-    <section id="explore" class="explore" aria-labelledby="explore-title">
-      <div class="explore-inner">
-        <div>
-          <p class="label eyebrow reveal" data-reveal>Design portfolio</p>
-          <h2 class="h-section reveal" id="explore-title" data-reveal>Explore my designs.</h2>
-        </div>
-        <div class="reveal" data-reveal style="--i:1">
-          <p class="explore-text">Posters, UI concepts, editorial layouts and creative work, all published on Behance.</p>
-          <div class="explore-actions">
-            <a class="btn btn-primary" href="https://www.behance.net/ananthukrishnan18" target="_blank" rel="noreferrer noopener">Explore on Behance <span class="arrow" aria-hidden="true">&nearr;</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="leadership" class="section" aria-labelledby="leadership-title">
-      <p class="label eyebrow reveal" data-reveal>Experience &amp; leadership</p>
-      <h2 class="h-section reveal" id="leadership-title" data-reveal>People before platforms.</h2>
 
       <div class="leader-grid">
         <div class="leader-col reveal" data-reveal>
@@ -736,65 +733,86 @@
           </ul>
         </div>
       </div>
+
+      <figure class="github reveal" data-reveal>
+        <div class="github-head">
+          <p class="label">GitHub contributions</p>
+          <a class="label" href="https://github.com/Anandhu0724" target="_blank" rel="noreferrer noopener">@Anandhu0724 <span class="arrow" aria-hidden="true">&nearr;</span></a>
+        </div>
+        <img class="github-graph" src="https://ghchart.rshah.org/e3120b/Anandhu0724" alt="GitHub contribution graph for Anandhu0724" loading="lazy">
+      </figure>
     </section>
 
-    <hr class="divider" aria-hidden="true">
+    <section id="explore" class="explore" aria-labelledby="explore-title">
+      <div class="explore-inner">
+        <div>
+          <p class="label eyebrow reveal" data-reveal>Design portfolio</p>
+          <h2 class="h-section reveal" id="explore-title" data-reveal>Explore my designs.</h2>
+        </div>
+        <div class="reveal" data-reveal style="--i:1">
+          <p class="explore-text">Posters, UI concepts, editorial layouts and creative work, all published on Behance.</p>
+          <div class="explore-actions">
+            <a class="btn btn-primary" href="https://www.behance.net/ananthukrishnan18" target="_blank" rel="noreferrer noopener">Explore on Behance <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="milestones" class="section" aria-labelledby="milestones-title">
       <p class="label eyebrow reveal" data-reveal>Milestones &amp; programs</p>
       <h2 class="h-section reveal" id="milestones-title" data-reveal>Moments that moved the needle.</h2>
 
-      <ol class="timeline">
-        <li class="milestone reveal" data-reveal>
+      <ol class="timeline reveal" id="milestone-strip" role="group" aria-label="Milestones, scroll sideways" tabindex="0" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2025</p>
           <h3 class="milestone-title">NSS Camp 2025</h3>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2025</p>
           <h3 class="milestone-title">NASA Space App Challenge 2025</h3>
           <p class="milestone-body">At AJCE.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2025</p>
           <h3 class="milestone-title">IEDC Summit</h3>
           <p class="milestone-body">At Kasargod.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2025</p>
           <h3 class="milestone-title">Astra Techfest</h3>
           <p class="milestone-body">At SJCET.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2025</p>
           <h3 class="milestone-title">HashItUp 2025</h3>
           <p class="milestone-body">Conducted by my department. I volunteered.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">Jan 7&ndash;14, 2026</p>
           <h3 class="milestone-title">Yuva Apta Mithra Disaster Management Camp</h3>
           <p class="milestone-body">Participant in the week-long disaster management camp.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2026</p>
           <h3 class="milestone-title">IEDC SUMMIT 2026</h3>
           <p class="milestone-body">Volunteered as a NEST member.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2026</p>
           <h3 class="milestone-title">IEDC Startup Summit 2026</h3>
           <p class="milestone-body">At AJCE.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">2026</p>
           <h3 class="milestone-title">Smart India Hackathon, Campus Version</h3>
           <p class="milestone-body">Hosted the campus edition of the hackathon.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">Aug 21&ndash;27, 2026</p>
           <h3 class="milestone-title">7-Day NSS Residential Camp</h3>
           <p class="milestone-body">Led the camp at THSS Peerumade, focused on renovating Anganwadis in Peermade Panchayat.</p>
         </li>
-        <li class="milestone reveal" data-reveal>
+        <li class="milestone">
           <p class="label milestone-date">Jan 12, 2027 <span class="badge-upcoming">Upcoming</span></p>
           <h3 class="milestone-title">RUN FREE Marathon</h3>
           <p class="milestone-body">A 5 km anti-substance-abuse run from Kuttikkanam Town to MBCCET.</p>
@@ -896,13 +914,6 @@
           </ul>
         </div>
       </div>
-
-      <div class="video-panel reveal" data-reveal>
-        <p class="label eyebrow">Video edits</p>
-        <h3 class="video-title">Cuts, motion and edits.</h3>
-        <p class="video-text">Recent cuts and motion edits are on Instagram.</p>
-        <a class="btn" href="https://www.instagram.com/the_frenziedsage" target="_blank" rel="noreferrer noopener">Watch on Instagram <span class="arrow" aria-hidden="true">&nearr;</span></a>
-      </div>
     </section>
   </main>
 
@@ -994,6 +1005,59 @@
       });
     }
 
+    function initFolders() {
+      const tabs = $$("[data-folder]");
+      const panels = $$("[data-folder-panel]");
+      let openFolder = null;
+
+      const render = () => {
+        tabs.forEach((tab) => tab.setAttribute("aria-expanded", String(tab.dataset.folder === openFolder)));
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.folderPanel !== openFolder;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          openFolder = openFolder === tab.dataset.folder ? null : tab.dataset.folder;
+          render();
+        });
+      });
+      render();
+    }
+
+    function initAutoScroll(strip) {
+      if (!strip || reduceMotion.matches) return;
+      let paused = false;
+      let direction = 1;
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      strip.addEventListener("pointerenter", pause);
+      strip.addEventListener("pointerleave", resume);
+      strip.addEventListener("focusin", pause);
+      strip.addEventListener("focusout", resume);
+      strip.addEventListener("touchstart", pause, { passive: true });
+      strip.addEventListener("touchend", () => setTimeout(resume, 2000), { passive: true });
+
+      const step = () => {
+        const maxScroll = strip.scrollWidth - strip.clientWidth;
+        if (!paused && maxScroll > 0) {
+          strip.scrollLeft += direction * 0.5;
+          if (strip.scrollLeft >= maxScroll - 1) direction = -1;
+          else if (strip.scrollLeft <= 0) direction = 1;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function initHeroVideo() {
+      const video = $(".hero-video");
+      if (!video || !reduceMotion.matches) return;
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+
     function initInstallPrompt() {
       const button = $("#install-button");
       let deferredPrompt = null;
@@ -1083,6 +1147,10 @@
       initTheme();
       initHeader();
       initReveals();
+      initFolders();
+      initAutoScroll($("#folder-strip"));
+      initAutoScroll($("#milestone-strip"));
+      initHeroVideo();
       initInstallPrompt();
       registerServiceWorker();
       initNetworkLoader();
