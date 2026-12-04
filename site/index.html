@@ -185,26 +185,9 @@
   .hero-desc{margin-top:1rem;max-width:36rem;color:var(--muted)}
   .hero-actions{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
 
-  .hero-visual{position:relative;min-height:28rem;display:grid;align-items:end;justify-items:center}
-  .hero-panel{position:absolute;inset:6% 0 0 16%;overflow:hidden;background:var(--accent)}
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero-photo{position:relative;z-index:1;width:min(100%,33rem);margin-bottom:-1px}
-  .hero-photo img{
-    width:100%;height:auto;filter:grayscale(1) contrast(1.05);
-    -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
-    mask-composite:intersect;
-  }
-  .hero-badge{position:absolute;z-index:2;left:2%;top:14%;width:8.5rem;height:8.5rem}
-  .hero-badge-ring{width:100%;height:100%;animation:spin 18s linear infinite}
-  .hero-badge-ring text{font-family:var(--font-sans);font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;fill:var(--ink)}
-  .hero-badge-core{position:absolute;inset:2.5rem;display:grid;place-items:center;border-radius:9999px;background:var(--accent);color:var(--paper)}
-  .hero-badge-core svg{width:55%;height:55%}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion: reduce){
-    .hero-badge-ring{animation:none}
-  }
+  .hero-visual{display:grid;justify-items:center}
+  .hero-photo{width:min(100%,33rem);margin:0}
+  .hero-photo img{display:block;width:100%;height:auto}
 
   /* Ribbon */
   .ribbon{background:var(--ribbon);color:var(--on-ribbon)}
@@ -413,21 +396,9 @@
         </div>
 
         <div class="hero-visual reveal" data-reveal style="--i:2">
-          <div class="hero-panel" aria-hidden="true">
-            <video class="hero-video" src="assets/hero-video.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          </div>
           <figure class="hero-photo">
-            <img src="assets/anandhu-bw.webp" alt="Black and white portrait of Anandhu Krishnan seated at a desk" width="1080" height="1350" fetchpriority="high">
+            <img src="assets/anandhu-red.png" alt="Black and white portrait of Anandhu Krishnan seated at a desk on a red background" width="1080" height="1350" fetchpriority="high">
           </figure>
-          <div class="hero-badge" aria-hidden="true">
-            <svg class="hero-badge-ring" viewBox="0 0 120 120">
-              <defs><path id="badge-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-              <text><textPath href="#badge-path">Available for internships &middot; Open to collaboration &middot;</textPath></text>
-            </svg>
-            <span class="hero-badge-core">
-              <svg viewBox="0 0 24 24"><path d="M12 2.5v19M3.6 7.25l16.8 9.5M3.6 16.75l16.8-9.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
-            </span>
-          </div>
         </div>
       </div>
     </section>
@@ -1051,13 +1022,6 @@
       requestAnimationFrame(step);
     }
 
-    function initHeroVideo() {
-      const video = $(".hero-video");
-      if (!video || !reduceMotion.matches) return;
-      video.removeAttribute("autoplay");
-      video.pause();
-    }
-
     function initInstallPrompt() {
       const button = $("#install-button");
       let deferredPrompt = null;
@@ -1150,8 +1114,7 @@
       initFolders();
       initAutoScroll($("#folder-strip"));
       initAutoScroll($("#milestone-strip"));
-      initHeroVideo();
-      initInstallPrompt();
+  initInstallPrompt();
       registerServiceWorker();
       initNetworkLoader();
     }
