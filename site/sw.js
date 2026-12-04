@@ -1,8 +1,9 @@
-const VERSION = "anandhu-portfolio-v2";
+const VERSION = "anandhu-portfolio-v3";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 
 const PRECACHE_URLS = [
+  "assets/logo.jpeg",
   "./",
   "./index.html",
   "./offline.html",
