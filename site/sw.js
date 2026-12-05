@@ -1,4 +1,4 @@
-const VERSION = "anandhu-portfolio-v6";
+const VERSION = "anandhu-portfolio-v7";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 

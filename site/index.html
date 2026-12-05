@@ -67,6 +67,7 @@
     --gutter:clamp(1.25rem,4vw,3.5rem);
     --section:clamp(3.5rem,7vw,5.5rem);
     --ease:cubic-bezier(0.22,1,0.36,1);
+    --shadow-brutal:6px 6px 0 var(--ink);
     color-scheme:light;
   }
   :root[data-theme="dark"]{
@@ -115,11 +116,12 @@
   }
 
   .btn{
-    display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border:1.5px solid var(--ink);
+    display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
     font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    transition:background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+    transition:background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease, box-shadow 120ms ease;
   }
-  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--ink);color:var(--paper);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
   .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
   .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .btn-sm{padding:.65rem 1rem;font-size:.75rem}
@@ -165,10 +167,10 @@
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line);
   }
   .logo{display:flex;align-items:center}
-  .logo-mark{flex:none;width:2.5rem;height:2.5rem;object-fit:cover;border-radius:9999px;border:1.5px solid var(--ink)}
+  .logo-mark{flex:none;width:2.5rem;height:2.5rem;object-fit:cover;border-radius:0;border:2px solid var(--ink)}
   .footer-brand{display:flex;align-items:center;gap:.75rem}
   .nav-actions{display:flex;align-items:center;gap:.75rem}
-  .theme-toggle{position:relative;display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1.5px solid var(--ink);color:var(--ink)}
+  .theme-toggle{position:relative;display:grid;place-items:center;width:2.5rem;height:2.5rem;border:2px solid var(--ink);color:var(--ink)}
   .theme-icon{grid-area:1/1;width:1.125rem;height:1.125rem;transition:transform 350ms ease-out, opacity 350ms ease-out}
   :root[data-theme="light"] .icon-moon,:root:not([data-theme]) .icon-moon{opacity:0;transform:rotate(-90deg) scale(.6)}
   :root[data-theme="light"] .icon-sun,:root:not([data-theme]) .icon-sun{opacity:1;transform:rotate(0) scale(1)}
@@ -200,7 +202,7 @@
   .services-title{display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;padding:2.5rem;background:var(--accent);color:var(--paper);min-height:16rem}
   .services-title .h-section{margin-top:0;color:var(--paper)}
   .services-title .arrow{color:var(--paper);align-self:flex-end;width:3rem;height:3rem}
-  .service-list{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line)}
+  .service-list{display:grid;grid-template-columns:1fr;gap:2px;background:var(--ink)}
   @media (min-width:640px){ .service-list{grid-template-columns:1fr 1fr} }
   .service{padding:2rem;background:var(--paper)}
   .service-icon{width:2.5rem;height:2.5rem;color:var(--accent)}
@@ -242,7 +244,7 @@
   }
   .folder-panel-title{font-family:var(--font-display);font-weight:400;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1;text-transform:uppercase}
   .folder-count{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .folder-items{display:grid;gap:1px;background:var(--line)}
+  .folder-items{display:grid;gap:2px;background:var(--ink)}
   @media (min-width:900px){
     .folder-items{grid-template-columns:1fr 1fr}
     .folder-items > .item:last-child:nth-child(odd){grid-column:1 / -1}
@@ -255,7 +257,7 @@
   .item-links a:hover{color:var(--accent)}
   .soon{color:var(--muted);font-weight:500}
 
-  .github{margin-top:3rem;padding:1.5rem;background:var(--surface);border:1px solid var(--line)}
+  .github{margin-top:3rem;padding:1.5rem;background:var(--surface);border:2px solid var(--ink);box-shadow:var(--shadow-brutal)}
   .github-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1.25rem}
   .github-head a:hover{color:var(--accent)}
   .github-graph{width:100%;height:auto}
@@ -277,7 +279,7 @@
   /* Leadership */
   .leader-grid{display:grid;gap:1.25rem;margin-top:3rem}
   @media (min-width:960px){ .leader-grid{grid-template-columns:1.3fr 1fr} }
-  .leader-col{padding:1.75rem;background:var(--surface);border-top:4px solid var(--ink)}
+  .leader-col{padding:1.75rem;background:var(--surface);border:2px solid var(--ink);box-shadow:var(--shadow-brutal)}
   .past{border-top-color:var(--line)}
   .col-title{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
   .col-title::before{content:"";width:.5rem;height:.5rem;background:var(--accent)}
@@ -306,11 +308,12 @@
   .badge-upcoming{margin-left:.5rem;padding:.15rem .55rem;border:1px solid var(--accent);color:var(--accent);font-size:.6875rem;letter-spacing:.12em}
   .programs{margin-top:3rem}
   .chip-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
-  .chip{display:inline-block;padding:.45rem .85rem;border:1px solid var(--line);font-size:.875rem;background:var(--surface)}
+  .chip{display:inline-block;padding:.45rem .85rem;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:.875rem;font-weight:600;background:var(--surface)}
+  .chip-link:hover{background:var(--ink);color:var(--paper)}
   .chip--sm{font-size:.8125rem;padding:.3rem .7rem}
 
   /* Design & tooling */
-  .tool-grid{display:grid;gap:1px;margin-top:3rem;background:var(--line);border:1px solid var(--line);grid-template-columns:1fr}
+  .tool-grid{display:grid;gap:2px;margin-top:3rem;background:var(--ink);border:2px solid var(--ink);grid-template-columns:1fr}
   @media (min-width:768px){ .tool-grid{grid-template-columns:1fr 1fr} }
   .tool-card{padding:1.75rem;background:var(--surface)}
   .tool-card .chip-list{margin-top:1rem}
@@ -793,6 +796,7 @@
       <div class="programs reveal" data-reveal>
         <p class="label eyebrow">Programs &amp; certifications</p>
         <ul class="chip-list">
+          <li class="reveal" data-reveal style="--i:0"><a class="chip chip-link" href="https://app.mulearn.org/profile/anandhukrishnan-2" target="_blank" rel="noopener">MuLearn: 12,445 Karma Points</a></li>
           <li class="reveal" data-reveal style="--i:0"><span class="chip">Selected for KSUM IEDC INNOVISA Startup Handholding Program</span></li>
           <li class="reveal" data-reveal style="--i:1"><span class="chip">NASA International Space Apps Challenge 2026: Team Grigori &amp; Team Kinder Garden</span></li>
           <li class="reveal" data-reveal style="--i:2"><span class="chip">Aspire Leaders Program, Cohort 3 (foundational leadership modules completed)</span></li>
