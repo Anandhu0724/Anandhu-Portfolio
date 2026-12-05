@@ -71,8 +71,8 @@
     color-scheme:light;
   }
   :root[data-theme="dark"]{
-    --paper:#0b0b0c; --ink:#f5f4f0; --muted:#a3a29b; --surface:#151517; --accent:#ff3b30;
-    --ribbon:#151517; --on-ribbon:#f5f4f0;
+    --paper:#0b0b0c; --ink:#f5f4f0; --muted:#a3a29b; --surface:#000000; --accent:#fb3c32;
+    --ribbon:#000000; --on-ribbon:#f5f4f0;
     color-scheme:dark;
   }
 
@@ -334,6 +334,7 @@
   .email:hover{opacity:.8}
   .social{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.6rem;font-size:.9375rem;font-weight:500}
   .social a:hover{text-decoration:underline}
+@media (pointer:coarse){.social a,.email{display:inline-flex;align-items:center;min-height:44px}}
   .install-button{margin-top:.5rem;border-color:var(--paper);color:var(--paper)}
   .install-button:hover{background:var(--paper);color:var(--accent)}
   .footer-meta{
@@ -561,6 +562,7 @@
           <li class="item">
             <p class="label item-tag">Details coming soon</p>
             <h4 class="item-name">Yawnsense</h4>
+            <p class="item-links"><a href="https://github.com/Anandhu0724/useless" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
           </li>
           <li class="item">
             <p class="label item-tag">Details coming soon</p>
@@ -569,6 +571,7 @@
           <li class="item">
             <p class="label item-tag">Details coming soon</p>
             <h4 class="item-name">Windows 12 Scammer Cat Sites</h4>
+            <p class="item-links"><a href="https://github.com/Anandhu0724/Windows-Edition-TOM-the-CAT" target="_blank" rel="noreferrer noopener">Source <span class="arrow" aria-hidden="true">&nearr;</span></a></p>
           </li>
         </ul>
       </div>
